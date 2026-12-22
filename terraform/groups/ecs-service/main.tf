@@ -1,21 +1,20 @@
 terraform {
-  backend "s3" {
-  }
-  required_version = "~> 1.3.0"
+  required_version = ">= 1.3, < 2.0"
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = ">= 5.0.0, < 6.0.0"     
+      version = "5.100.0"
     }
     vault = {
       source  = "hashicorp/vault"
-      version = "~> 3.18.0"
+      version = "5.14.0"
     }
     null = {
       source  = "hashicorp/null"
-      version = "~> 3.0" # Specify an appropriate version constraint
+      version = "3.3.2"
     }
   }
+  backend "s3" {}
 }
 
 provider "aws" {
